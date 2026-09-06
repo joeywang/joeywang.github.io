@@ -6,7 +6,6 @@ date: 2026-08-12 14:00:00 +0100
 author: "Joey Wang"
 tags: [hermes, agents, gemma, local-llm, rails]
 categories: [AI, Engineering]
-start_here: true
 ---
 
 *Part of the [AI & Agents reading path](/ai-agents/).*

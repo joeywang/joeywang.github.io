@@ -4,7 +4,6 @@ title: "AI Application Architecture: LLM + Memory + Tools"
 description: "The five components a production AI application actually needs beyond the model itself: memory, tools, retrieved knowledge, and structured context."
 date: "2026-02-25"
 categories: [AI]
-start_here: true
 series: "Software Engineering in the LLM Era"
 tags: [llm, ai, agents]
 ---

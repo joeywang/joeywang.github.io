@@ -4,6 +4,8 @@ date: 2026-06-28
 description: "A Rails after_save callback silently duplicated database rows: how the symptom appeared, why the obvious suspect was innocent, and the real root cause."
 tags: [rails, activerecord, debugging, database]
 categories: [Rails]
+start_here: true
+start_here_order: 2
 ---
 
 <audio controls preload="metadata" src="/assets/audio/2026-06-28-the-callback-that-duplicated-a-database-summary.ogg">

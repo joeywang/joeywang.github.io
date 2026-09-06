@@ -4,66 +4,29 @@ layout: default
 
 {% include lang.html %}
 
-{% assign all_pinned = site.posts | where: 'pin', 'true' %}
-{% assign all_normal = site.posts | where_exp: 'item', 'item.pin != true and item.hidden != true' %}
-
-{% assign posts = '' | split: '' %}
-
-<!-- Get pinned posts on current page -->
-
+{% assign all_visible = site.posts | where_exp: 'item', 'item.hidden != true' %}
 {% assign visible_start = paginator.page | minus: 1 | times: paginator.per_page %}
-{% assign visible_end = visible_start | plus: paginator.per_page %}
-
-{% if all_pinned.size > visible_start %}
-  {% if all_pinned.size > visible_end %}
-    {% assign pinned_size = paginator.per_page %}
-  {% else %}
-    {% assign pinned_size = all_pinned.size | minus: visible_start %}
-  {% endif %}
-
-  {% for i in (visible_start..all_pinned.size) limit: pinned_size %}
-    {% assign posts = posts | push: all_pinned[i] %}
-  {% endfor %}
-{% else %}
-  {% assign pinned_size = 0 %}
-{% endif %}
-
-<!-- Get normal posts on current page -->
-
-{% assign normal_size = paginator.posts | size | minus: pinned_size %}
-
-{% if normal_size > 0 %}
-  {% if pinned_size > 0 %}
-    {% assign normal_start = 0 %}
-  {% else %}
-    {% assign normal_start = visible_start | minus: all_pinned.size %}
-  {% endif %}
-
-  {% assign normal_end = normal_start | plus: normal_size | minus: 1 %}
-
-  {% for i in (normal_start..normal_end) %}
-    {% assign posts = posts | push: all_normal[i] %}
-  {% endfor %}
-{% endif %}
+{% assign posts = all_visible | slice: visible_start, paginator.per_page %}
 
 <section class="home-intro mb-4">
-  <h1>Practical notes on software, AI, and the systems around them</h1>
+  <h1>Making long-lived Rails and LMS systems safer to evolve</h1>
   <p class="lead mb-3">
-    I write about building reliable software, learning platforms, and AI-assisted
-    workflows—with the implementation details, trade-offs, and failures left in.
+    I share practical lessons from modernizing education and SaaS systems,
+    improving reliability, and using AI where it helps—without unnecessary
+    rewrites or unsafe automation.
   </p>
   <div class="d-flex flex-wrap gap-2">
-    <a class="btn btn-outline-primary" href="{{ '/categories/ai/' | relative_url }}">Explore AI &amp; agents</a>
-    <a class="btn btn-outline-primary" href="{{ '/categories/engineering/' | relative_url }}">Explore engineering</a>
+    <a class="btn btn-primary" href="{{ '/consulting/' | relative_url }}">How I can help</a>
+    <a class="btn btn-outline-primary" href="{{ '/posts/rails-lms-reliability-modernization/' | relative_url }}">Read the Rails/LMS guide</a>
     <a class="btn btn-outline-secondary" href="{{ '/feed.xml' | relative_url }}">Subscribe via RSS</a>
   </div>
 </section>
 
-{% assign start_posts = site.posts | where_exp: 'item', 'item.start_here == true' %}
+{% assign start_posts = site.posts | where_exp: 'item', 'item.start_here == true' | sort: 'start_here_order' %}
 {% if start_posts.size > 0 %}
   <section class="mb-4" aria-labelledby="start-here">
     <h2 id="start-here">Start here</h2>
-    <p class="text-muted">A short path through the ideas that shape this site.</p>
+    <p class="text-muted">Start with Rails/LMS modernization, a real debugging investigation, and practical AI workflows for long-lived systems.</p>
     <div class="row g-3">
       {% for post in start_posts limit: 3 %}
         <div class="col-md-4">
@@ -129,7 +92,7 @@ layout: default
 
         <div class="col-md-{{ card_body_col }}">
           <div class="card-body d-flex flex-column">
-            <h1 class="card-title my-2 mt-md-0">{{ post.title }}</h1>
+            <h2 class="card-title my-2 mt-md-0">{{ post.title }}</h2>
 
             <div class="card-text content mt-0 mb-3">
               <p>{% include post-summary.html %}</p>

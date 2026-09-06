@@ -7,6 +7,7 @@ description: "Notes on turning repeated AI workflows into scripts, skills, cron 
 tags: [ai, llm, agents, automation, hermes, workflows]
 categories: [AI, Engineering]
 start_here: true
+start_here_order: 3
 ---
 
 *Part of the [AI & Agents reading path](/ai-agents/).*

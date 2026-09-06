@@ -6,6 +6,8 @@ date: 2026-08-13 06:00:00 +0100
 author: "Joey Wang"
 tags: [rails, lms, software-architecture, performance, reliability]
 categories: [Engineering]
+start_here: true
+start_here_order: 1
 ---
 
 A platform rarely becomes difficult to change in one dramatic event. More often, the friction arrives gradually:
