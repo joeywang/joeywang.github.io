@@ -3,6 +3,7 @@ layout: page
 title: About
 permalink: /about/
 author_profile: true
+description: "Joey Wang is a hands-on Rails and learning-platform practitioner focused on reliable systems, careful modernization, and maintainable delivery."
 ---
 
 [📄 Download Resume (PDF)](/assets/pdf/JoeyW-dev.pdf){: .btn .btn-link .btn-lg style="float: right;"}

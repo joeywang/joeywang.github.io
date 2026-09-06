@@ -2,6 +2,7 @@
 layout: page
 title: Projects
 permalink: /projects/
+description: "An overview of selected Rails, LMS, and SaaS work, with context on systems improved and lessons that shaped the approach."
 ---
 
 ## Own Projects

@@ -18,13 +18,13 @@
 # You can create any custom variable you would like, and they will be accessible
 # in the templates via {{ site.myvariable }}.
 
-title: Joey
-tagline: A developer's world
+title: Joey Wang
+tagline: Reliable Rails and LMS systems, made ready for practical AI
 email: joeyw@reallyenglish.com
 description: >- # this means to ignore newlines until "baseurl:"
-  The world of learning is constantly evolving and working on e-learning allows me to be a part of that challenge. I love being in a supportive team, with people from different backgrounds and specialties, and exploring the opportunities that we make possible together.
+  Joey Wang helps small education and SaaS teams evolve long-lived Rails and LMS systems safely, with evidence-led engineering.
 baseurl: "" # the subpath of your site, e.g. /blog
-url: "https://joeywang.github.io" # the base hostname & protocol for your site, e.g. http://example.com
+url: "https://joeyw.reallyenglish.com" # the base hostname & protocol for your site, e.g. http://example.com
 avatar: https://pbs.twimg.com/profile_images/1642888448422866945/fAbKo0Q3_400x400.jpg
 
 twitter:
@@ -32,7 +32,7 @@ twitter:
 github:
   username: joeywang
 social:
-  name: Joey
+  name: Joey Wang
   email: joeyw@reallyenglish.com
 
 # Build settings
@@ -41,33 +41,18 @@ plugins:
   - jekyll-feed
   - jekyll-archives
 tabs:
-  - title: "About"
-    url: "/about/"
-    icon: "fas fa-user"
   - title: "Consulting"
     url: "/consulting/"
     icon: "fas fa-handshake"
-  - title: "Blog"
-    url: "/blog/"
-    icon: "fas fa-pen-nib"
-  - title: "AI & Agents"
-    url: "/ai-agents/"
-    icon: "fas fa-robot"
   - title: "Projects"
     url: "/projects/"
     icon: "fas fa-laptop-code"
-  - title: "Categories"
-    url: "/categories/"
-    icon: "fas fa-stream"
-  - title: "Tags"
-    url: "/tags/"
-    icon: "fas fa-tags"
-  - title: "Todo"
-    url: "/todo/"
-    icon: "fas fa-tasks"
-  - title: "Tools"
-    url: "/tools/"
-    icon: "fas fa-wrench"
+  - title: "Writing"
+    url: "/blog/"
+    icon: "fas fa-pen-nib"
+  - title: "About"
+    url: "/about/"
+    icon: "fas fa-user"
 analytics:
   google:
     id: "G-E31NLRCXN6"
@@ -99,6 +84,7 @@ comments:
 # their entries' file path in the `include:` list.
 include:
   - "static"
+  - "CNAME"
 #
 # exclude:
 #   - .sass-cache/

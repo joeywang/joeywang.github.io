@@ -5,8 +5,6 @@ permalink: /ai-agents/
 description: Practical articles about AI applications, coding agents, local models, context, tools, and reliable workflows.
 ---
 
-# AI & Agents
-
 A practical reading path through the engineering around modern AI systems.
 
 These articles focus less on model hype and more on the surrounding system: context, tools, agent loops, local models, verification, security, and the workflows that make AI useful in real work.

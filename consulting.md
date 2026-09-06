@@ -3,9 +3,10 @@ layout: page
 title: Consulting
 permalink: /consulting/
 author_profile: true
+description: "The Rails/LMS Reliability and Modernization Audit finds practical ways to reduce risk, improve delivery, and prepare systems for change."
 ---
 
-# Practical software consultancy for learning and SaaS teams
+## Practical software consultancy for learning and SaaS teams
 
 I help small education, learning-platform, and SaaS teams understand why their Rails or LMS platform is becoming slow, fragile, or difficult to extend—and turn that understanding into a practical modernization plan.
 
