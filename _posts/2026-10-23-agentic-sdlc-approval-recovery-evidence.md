@@ -9,9 +9,9 @@ categories: [AI, Engineering]
 mermaid: true
 ---
 
-An approval can be genuine and still apply to the wrong code. A test can pass and still stop at a mocked boundary. An agent can lose its response to an external write even though the write succeeded.
+Suppose I approve a commit and the agent adds one more fix. The old ‘approved’ message is still there, but it says nothing about the new commit. I want the workflow to catch that before it merges anything.
 
-These are the cases I want an agentic development workflow to handle before I give it more autonomy. A longer planning document does not resolve them.
+The same problem shows up when a passing test never crosses a mocked boundary, or when an external write succeeds and the agent never gets the reply. The record can look complete while leaving the next person with the wrong conclusion.
 
 My earlier [software factory design](/posts/software-factory-evidence-first/) described the division of work between people, agents, reusable tasks, and individual runs. This article narrows that design to three contracts: what an approval authorises, what recovery must reconcile, and what counts as evidence.
 
@@ -19,11 +19,7 @@ The starting point was a document review, followed by an independent second-mode
 
 ## Separate intent from authority
 
-A lifecycle diagram usually looks reassuring: plan, implement, test, review, deploy. The arrows hide a question: does reaching the next state grant permission to perform its action?
-
-It should not.
-
-I can authorise an agent to implement a fix without authorising it to push a branch. I can approve a merge without approving a production deployment. A workflow needs to represent those distinctions even if one person makes every decision.
+A diagram can put review next to deploy, but one step does not grant permission for the next. I can ask an agent to implement a fix without letting it push a branch. I can also approve a merge and leave the production deployment for a separate decision. That distinction belongs in the workflow, even if I'm the person making both decisions.
 
 Anthropic's [AI-native SDLC playbook](https://claude.com/blog/the-ai-native-sdlc-playbook) proposes a connected lifecycle built around committed artifacts and feedback. I find that useful as an organising model. Its claims about throughput are not evidence that my own workflow is faster, and I would not turn every small fix into a separate intent, specification, plan, and decision document.
 
@@ -39,7 +35,7 @@ These can be sections of a ticket. A schema migration or security-sensitive chan
 
 Consider an illustrative sequence. A reviewer approves candidate A. The agent adds a follow-up commit, producing candidate B. The dashboard still shows a green check, and the conversation still contains “approved”.
 
-Nothing has necessarily gone wrong with the people. The record has lost the relationship between the decision and its subject.
+The reviewer may have done everything right. The record just no longer says what that person reviewed.
 
 An approval should identify the work, the exact candidate, the action, and the target. An evidence record should identify what was actually tested. The following YAML is a proposed shape, not an executable configuration. Angle-bracket values are placeholders, not real identifiers:
 
@@ -189,4 +185,4 @@ I would record human review time, elapsed time, rework, acceptance coverage, and
 
 I would stop when the task crosses an unapproved security, data, or API boundary, when evidence cannot be reproduced, or when the agreed budget runs out. The next approval must come from the person who owns the decision, not from the agent's confidence that another attempt will work.
 
-The useful unit of progress is an accepted outcome with applicable evidence. More agent activity is easy to generate. Authority that survives code changes, recovery that survives lost responses, and evidence that answers the original question are harder. Those are the parts I would prove first.
+If a follow-up commit still inherits yesterday’s approval, or a retry can repeat a write because the first reply went missing, I wouldn’t give the agent more authority. I’d fix those cases before trying to make the workflow faster.

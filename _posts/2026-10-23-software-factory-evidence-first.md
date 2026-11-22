@@ -20,11 +20,9 @@ categories: [AI, Engineering]
 
 In [my earlier design for a one-person company](/posts/ai-native-one-person-company-operating-system/), I kept coming back to coordination. Customer feedback, product decisions, code, operational failures and the next piece of work all compete for the same person's attention.
 
-The software factory covers a more specific part of that problem: once something is worth doing, how does it become a software change that someone can inspect, take over and, if necessary, roll back?
+This design picks up when I've decided a piece of work is worth doing. A coding agent can change the code. The trouble starts when the session ends and the next person has to work out what changed, how it was checked, and whether it can be undone. A reviewer needs the original request too, not just the agent's account of what it did.
 
-My starting point is practical. Getting a coding agent to change code is not especially difficult. The harder parts are letting the next execution pick up where the previous one stopped, giving reviewers the original request rather than just the implementer's summary, and stopping failures in the right place instead of pushing the process forward with more prompts.
-
-This article describes a design I am still working through. It is not an unattended delivery platform that I have validated end to end. The risk tiers, rework limits and acceptance rules below all need testing in a small pilot.
+I’m still working through the design. The risk tiers, rework limits and acceptance rules are proposals for a small pilot. I haven’t verified an unattended delivery loop end to end.
 
 ## A software factory can start with a small loop
 
@@ -52,7 +50,7 @@ A single ticket can therefore go through several Runs for investigation, impleme
 
 When a human needs to answer a question, the Run does not have to wait indefinitely. It should record the question and available evidence, end execution, and leave the ticket in a state such as "needs clarification" or "needs decision". A later event starts a fresh Run after the human updates it.
 
-Recovery then does not depend on keeping a particular session alive.
+The next Run can pick up from the ticket without recovering the old chat.
 
 ## The control plane coordinates work; existing systems retain the facts
 
@@ -185,9 +183,7 @@ Passing those tests would show only that the corresponding control paths worked 
 
 Only then would I move to a small number of real tasks, one at a time, recording successes, failures, blockers and abandoned attempts. I would track the total human effort spent prompting, reviewing, repairing and maintaining the system, alongside tool costs, missed defects and final outcomes. Without a comparable manual baseline, I would not claim a particular time saving.
 
-I hope this design will reduce lost context, repeated investigation and unproductive rework. Whether it is worth building further depends on the total cost of an accepted result, and whether that result solves a problem worth solving.
-
-Until I have that evidence, I would rather work toward a delivery loop with limited throughput and tested stopping behavior than automatically send more work into the queue.
+What I hope to save is the time spent piecing together earlier decisions and redoing the same investigation. I won't know if I've saved it until I count the review and repair time as well. Before I put more work into the queue, I want to see the workflow stop when a required check fails or a reviewed commit changes.
 
 ## References
 

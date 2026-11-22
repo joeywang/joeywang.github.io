@@ -15,11 +15,11 @@ categories: [AI, Engineering]
 
 *Listen to a short audio summary (about 2 minutes 17 seconds).*
 
-A coding agent can finish the requested change and still leave me with the wrong behaviour, weaker tests, or a review that applies to yesterday's commit. Asking it to be more careful does not tell the next person what to check.
+When a coding agent says a fix is ready, I want to know which commit the reviewer saw and whether the test would still catch the original bug. Nothing in ‘be more careful’ tells the agent or the reviewer how to answer either question.
 
-I want a runbook I can use while doing the work: what goes into the task, what the agent may change, what evidence the reviewer needs, and when to stop.
+This is the checklist I want beside the ticket: what the agent can touch, what the reviewer needs to see, and when to stop.
 
-This is the operational companion to my [software factory design](/posts/software-factory-evidence-first/) and [approval, recovery, and evidence contracts](/posts/agentic-sdlc-approval-recovery-evidence/). Those articles explain the architecture. This one reduces it to one task, one implementation stream, and one reviewed candidate. It is a proposed working procedure, not a claim that an unattended delivery system has passed an end-to-end pilot.
+This is the operational companion to my [software factory design](/posts/software-factory-evidence-first/) and [approval, recovery, and evidence contracts](/posts/agentic-sdlc-approval-recovery-evidence/). Those articles describe the design. Here I work through one task on one branch, with review tied to a specific commit. I haven't validated this as an unattended delivery system.
 
 ## Start with one bounded change
 
@@ -29,7 +29,7 @@ The running example is illustrative: two learner-progress snapshots arrive out o
 
 Before implementation, the product owner must settle what “newer” means. For this example, assume a trusted producer assigns a monotonically increasing revision within one learner, course, and attempt. A later revision replaces an earlier snapshot. Equal revisions must not produce a second business side effect; conflicting content at the same revision needs an explicit policy. Events that must all be retained would need a different design.
 
-That decision is part of the requirement, not something the coding agent should discover by choosing a convenient timestamp field.
+Put that decision in the brief. If the agent picks a timestamp simply because it’s already there, it may write a good test for the wrong rule.
 
 ## 1. Write the task contract before the prompt
 
@@ -186,4 +186,4 @@ Start with one task and one reviewer, not a dashboard or a fleet. Exercise a kno
 
 Record missed defects, false alarms, human review and repair time, elapsed time, tool cost, and abandoned attempts. Without a comparable baseline, the first task establishes one. A successful run does not prove a productivity gain or a lower defect rate.
 
-I would automate a check after I can explain what evidence it produces and what it refuses to accept. The useful outcome is not an agent that keeps working. It is a change whose purpose, protection, and remaining risks another person can inspect.
+I'd automate a check once I know what it proves and when it should fail. For the progress example, I'd want a reviewer to see why the older snapshot can no longer win, which test proves it, and which data repairs still need a separate decision.
