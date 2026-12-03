@@ -1,0 +1,9 @@
+I don't read the assembly every time I compile a program. But if I ask a coding agent to keep the latest progress, I want to know what it thinks latest means.
+
+Say version two arrives first, then version one shows up late. Do we keep the last update to arrive, or the newest version at the source? The compiler gets that decision after someone has written it down. The agent might be the first to notice it hasn't been made.
+
+I'd put that one example in the ticket before asking for a patch. Agree on which update wins. Write a test that would fail if progress went backwards. And keep permission to merge or deploy separate from whether the test passes.
+
+Summaries have a similar problem. I tried two briefs of a made-up library policy. Both got every quiz question right. But when I asked whether a recall changes the fee rules, one brief said nothing; the other said fees stay the same. The original was narrower: a recall doesn't, by itself, change those rules.
+
+I don't know yet whether this way of working saves time. What would you insist on checking before you trusted the result without reading every line?
