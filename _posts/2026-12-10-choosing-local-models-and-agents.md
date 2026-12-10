@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Choosing a Local Model and Agent for Real Work"
-date: 2026-12-10 12:00:00 +0000
+date: 2026-12-10 00:00:00 +0000
 author: "joeywang"
 description: "What six local-model tests revealed about speed, exactness, and choosing safe, supervised agent workflows."
 tags: [ai, llm, local-llm, agents, hermes]
