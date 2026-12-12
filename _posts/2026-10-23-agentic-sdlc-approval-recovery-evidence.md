@@ -2,7 +2,7 @@
 layout: post
 title: "Agentic SDLC: Approval, Recovery, and Evidence Contracts"
 date: 2026-10-23 21:30:00 +0000
-author: "Joey Wang"
+author: joeywang
 description: "An agentic SDLC needs version-bound approvals, safe recovery after uncertain writes, and independent evidence, without turning small changes into paperwork."
 tags: [ai, agents, testing, automation, security]
 categories: [AI, Engineering]
@@ -65,7 +65,9 @@ A deployment needs a deployment-specific record, including the artifact digest a
 
 The equality checks are only the beginning. A field called `approver_ref` proves nothing if the executing agent can write it. The execution boundary must authenticate the approval through a record or service that the worker cannot impersonate. The same applies to evidence: a worker-authored `result: passed` is not an independent test result.
 
-I would invalidate the affected approval or evidence when its candidate, acceptance contract, or relevant target context changes. That does not mean reapproving the entire task after an unrelated spelling correction. It means defining which changes affect which claims.
+Suppose the only difference between A and B is a spelling correction in the README. I’d check that diff and approve B without reopening the design discussion. I still wouldn’t let the agent merge B on my approval of A.
+
+If the acceptance criteria or target branch change, I’d check which earlier results still apply, even if the commit hasn’t changed.
 
 The tested object also needs care. A CI run against a synthetic merge candidate is not automatically a run against the PR head, and neither is automatically proof about the eventual deployed artifact. Record the actual object and its relationship to the candidate rather than relabelling it for convenience.
 
