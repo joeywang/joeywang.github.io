@@ -1,9 +1,9 @@
 ---
 layout: post
-title: "CI Gates, Test Result Caches, and the Code Graph That Might Tell Us What to Test"
+title: "Rails CI gates: which tests would a code graph miss?"
 description: "What I learned from splitting Rails CI by risk, caching exact test results, and exploring whether AI and code graphs can make test selection safer."
 date: 2026-09-02 17:00:00 +0000
-author: "Joey Wang"
+author: joeywang
 tags: [ci, testing, rails, github-actions, ai, code-graph]
 categories: [Engineering, AI]
 ---
@@ -115,13 +115,9 @@ This is the shape of the context rather than just a directory called `test-cache
 }
 ```
 
-The exact commit is part of the identity. That means the cache is not pretending that a result for one source revision is a current result for another revision.
+If I rerun the same commit with the same inputs, I can look up the failed examples by that key. Push a fix to the same branch and the SHA changes. An exact lookup with the new key won’t find the old failures.
 
-So what is it useful for?
-
-One use is diagnostics. When a replacement run starts, it can find the previous failed RSpec result for the same branch and environment, then run the previously failed examples first. This gives fast feedback about a likely regression while the required suite continues to provide the real gate.
-
-The ordering looks like this:
+To run those examples first on the new commit, I’d need a separate lookup for the earlier run on that branch, with a compatible environment and suite. I’d keep the original SHA on the result. Here’s the order I’d want when that history is available:
 
 ```text
 new commit
@@ -249,10 +245,10 @@ For each pull request:
 3. Look up recent test history and failed examples.
 4. Produce a proposed test set and a confidence score.
 5. Compare the proposal with the policy-selected level.
-6. Run the stricter of the two decisions.
+6. Run everything the policy requires, plus any additional tests the graph suggests.
 7. Store the proposal and outcome for later review.
 
-After enough runs, we can measure whether the recommendations are useful:
+The policy and the graph could both miss the same test. I’d also run the full suite on a sample of the same commits and compare the failures with both lists. Only those comparisons can tell me what neither list would have caught on those commits.
 
 - Did the proposed tests catch failures earlier?
 - How often did the graph miss a necessary test?
@@ -262,19 +258,7 @@ After enough runs, we can measure whether the recommendations are useful:
 
 Only after that evidence exists would I consider allowing a tool to reduce required coverage for a narrow class of changes. Even then, releases and high-risk paths should remain conservative.
 
-## The principle
-
-The best CI system is not the one with the cleverest test selector. It is the one that makes a safe decision quickly, explains why it made that decision, and leaves enough evidence to improve the next decision.
-
-Risk-based gates give us a policy.
-
-Exact-context caches give us reproducible evidence and faster failure feedback.
-
-Code graphs give us a better map of what a change might affect.
-
-AI can help interpret that map, especially when the architecture is difficult to hold in one person's head. But it should not turn an uncertain guess into a green checkmark.
-
-The useful progression is:
+Here’s the order I’d try:
 
 ```text
 full suite baseline
@@ -284,4 +268,4 @@ full suite baseline
   -> measured, reviewable automation
 ```
 
-That is slower than promising magic and much faster than debugging a production regression caused by a test suite that quietly stopped looking in the right place.
+If the full suite finds a failing job spec that neither list included, I’d want to know how the controller reached that job before letting the graph leave anything out.
