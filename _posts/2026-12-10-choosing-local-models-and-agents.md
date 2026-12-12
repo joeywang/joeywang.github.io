@@ -20,7 +20,7 @@ Qwen4 found the blue asset. It also changed its name.
 
 The task was to find the blue inventory item and preserve its identifier: `Kestrel-42`. The model found the right item, but returned `Kestrel‑42`, with a nonbreaking hyphen. I read both without noticing the difference. A program looking up the exact identifier can't. I wouldn't pass that answer straight to a tool that acts on asset IDs.
 
-That one character tells me more about choosing an agent than a perfect screening score does. What I'm really choosing is a system: a model, a harness that decides what the model can do, and checks that catch mistakes before they matter.
+The automated screen missed it too. Qwen4 scored 8/8. If I want to know whether I can hand an identifier to a tool, I need a check that would fail on that hyphen.
 
 ## What six local model runs showed
 
@@ -43,7 +43,7 @@ Qwen4 was faster than Qwen3.8 in these runs, but the evidence doesn't show that 
 
 The trade-off is memory: the loaded Qwen4 process used roughly 40–41 GiB RSS in the tested configuration. Its native API reported median decode throughput of 38.7 tokens per second. Those figures describe this setup, not a general hardware requirement or apples-to-apples comparison with the other models. Repeated long prompts may make Qwen4 attractive; a machine sharing memory with other workloads may tell a different story.
 
-I spotted the identifier substitution while inspecting Qwen4's output; the automated screen didn't catch it. Qwen4 also added extra formatting to an exact-output prompt. For tool arguments, filenames, IDs, and machine-consumed JSON, semantic similarity isn't enough. Validate exact strings and schemas in code.
+Qwen4 also added formatting when I asked for exact output. For a tool call, I'd check the JSON against the schema, then compare the ID with the original. If the schema only says the ID must be a string, both hyphens pass.
 
 ## The agent decides where mistakes can go
 
@@ -86,4 +86,4 @@ For now, Flint is my first choice for quick reads, and Qwen4 is a promising supe
 - [3] [Hermes local and custom providers](https://hermesagent.com/docs/integrations/providers)
 - [4] [Aider OpenAI-compatible APIs](https://aider.chat/docs/llms/openai-compat.html)
 
-Benchmark details and raw artifact links are in the [local model comparison report](https://github.com/joeywang/joeywang.github.io/blob/main/local-model-comparison-20261209.md) and [Qwen4 run index](https://github.com/joeywang/joeywang.github.io/tree/main/benchmarks/qwen4-35b-a3b-20261209-234642). The model results came from direct API screens, not matched end-to-end trials across Pi, OpenCode, and Hermes.
+The figures above come from my saved API runs. The raw results aren’t included here.
