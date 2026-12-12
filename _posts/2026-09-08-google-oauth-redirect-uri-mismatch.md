@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "The OAuth Redirect URI Is Not a Suggestion"
+title: "Google OAuth redirect_uri_mismatch behind a reverse proxy"
 date: 2026-09-08 21:44:56 +0000
-author: "Joey Wang"
+author: joeywang
 description: "What I learned wiring Google OAuth in front of a self-hosted dashboard, and why redirect_uri_mismatch is usually a configuration comparison problem."
 tags: [oauth, google, nginx, security, troubleshooting]
 categories: [Engineering]
@@ -16,9 +16,7 @@ categories: [Engineering]
   </audio>
 </div>
 
-I recently put Google sign-in in front of a self-hosted web dashboard.
-
-The dashboard was already running behind HTTPS and a reverse proxy. The first version used a shared password at the proxy layer. That worked, but it made the dashboard feel like a private server rather than an application with a proper identity boundary.
+My self-hosted dashboard worked over HTTPS with a shared password at the reverse proxy. When I switched to Google sign-in, the first login failed before the browser got back to the dashboard.
 
 The target architecture was straightforward:
 
@@ -31,13 +29,12 @@ Browser
 
 The dashboard itself did not need to learn about Google. The authentication layer could handle the OAuth flow, create a session cookie, and forward an authenticated request upstream.
 
-The first login attempt failed immediately:
+Google returned:
 
 ```text
 Error 400: redirect_uri_mismatch
 ```
 
-This error is less mysterious than it looks.
 
 ## The redirect URI is a contract
 
@@ -85,11 +82,11 @@ The value to compare was the decoded callback URI:
 https://dashboard.example.com/oauth2/callback
 ```
 
-That was the value Google needed to find in the OAuth client's **Authorized redirect URIs** list. [Google's web-server OAuth documentation](https://developers.google.com/identity/protocols/oauth2/web-server#redirect-uri) requires the URI in the request to match a registered URI for that client.
+That was the value Google needed to find in the OAuth client's **Authorized redirect URIs** list. [Google's web-server OAuth documentation](https://developers.google.com/identity/protocols/oauth2/web-server#request-parameter-redirect_uri) requires the URI in the request to match a registered URI for that client.
 
 ## The fix
 
-I added the exact URI to the Google OAuth client:
+The request told me where the proxy wanted Google to send the browser. I still had to check that it was the right address. If the proxy had sent its internal hostname, I’d have fixed the proxy. In my case the public callback was right, so I added it to the Google OAuth client:
 
 ```text
 https://dashboard.example.com/oauth2/callback
@@ -165,17 +162,7 @@ When Google reports `redirect_uri_mismatch`, I now check these in order:
 6. Check the path and trailing slash.
 7. Check whether a reverse proxy is rewriting the path.
 8. Check that the OAuth client ID in the running service is the one being edited.
-9. Save the Google Cloud change and retry in a fresh browser session.
+9. Correct the proxy or the client registration, then retry in a fresh browser session.
 10. Never “fix” the problem by weakening TLS or exposing the upstream dashboard directly.
 
-This process is faster than starting with the assumption that Google OAuth itself is broken.
-
-## The broader lesson
-
-OAuth failures often happen at system boundaries. The identity provider knows one URL, the reverse proxy advertises another, and the application logs a third. Looking at only one configuration file creates false confidence.
-
-The reliable source of truth is the request that actually leaves the running system.
-
-For redirect errors, inspect the live authorization URL, extract the redirect URI, and compare it exactly with the provider's registered value. Once I treated the URI as a strict contract instead of a descriptive label, the error became a two-minute configuration fix.
-
-The dashboard was not failing to authenticate Google. Google was correctly refusing to send a credential to an address the application had not explicitly registered.
+Once I knew which side to change, it was a two-minute fix. The dashboard code stayed as it was.
