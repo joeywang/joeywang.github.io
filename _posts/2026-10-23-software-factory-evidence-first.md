@@ -2,8 +2,8 @@
 layout: post
 title: "Designing a software factory for verifiable delivery"
 date: 2026-10-23 07:00:00 +0000
-author: "Joey Wang"
-description: "A software factory design with durable evidence, risk-based reviews and human approval, tested first on whether it stops safely rather than how fast it runs."
+author: joeywang
+description: "My first test for a software factory would be whether a reviewer can pick up an unfinished ticket and decide what to do without reading the agent’s chat."
 tags: [ai, agents, hermes, automation, testing]
 categories: [AI, Engineering]
 ---
@@ -18,9 +18,9 @@ categories: [AI, Engineering]
 
 [中文版](/posts/software-factory-evidence-first-zh/)
 
-In [my earlier design for a one-person company](/posts/ai-native-one-person-company-operating-system/), I kept coming back to coordination. Customer feedback, product decisions, code, operational failures and the next piece of work all compete for the same person's attention.
+If a coding agent stops overnight because it needs a product decision, the first thing I want to see in the morning is the question. I could read the diff and check every CI result without finding it.
 
-This design picks up when I've decided a piece of work is worth doing. A coding agent can change the code. The trouble starts when the session ends and the next person has to work out what changed, how it was checked, and whether it can be undone. A reviewer needs the original request too, not just the agent's account of what it did.
+If I have to read the whole chat to find the question, I’ve given myself another job. I want it on the ticket, beside the original request and the evidence that made the agent stop. That’s the part of [my earlier design for a one-person company](/posts/ai-native-one-person-company-operating-system/) I’d build first.
 
 I’m still working through the design. The risk tiers, rework limits and acceptance rules are proposals for a small pilot. I haven’t verified an unattended delivery loop end to end.
 
