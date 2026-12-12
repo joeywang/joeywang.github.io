@@ -1,8 +1,8 @@
 ---
 layout: post
 date: 2026-09-01 00:00:00 +0100
-author: "Joey Wang"
-title: "Recovering a hacked WordPress site: why I rebuilt instead of patching"
+author: joeywang
+title: "Why I rebuilt a hacked WordPress site instead of patching it"
 description: "Lessons from a WordPress recovery: preserve evidence, rebuild from a reviewed baseline, test real behaviour, and be precise about what the checks prove."
 tags: [wordpress, security, incident-response, recovery, backups]
 categories: [Engineering]
@@ -12,9 +12,7 @@ A WordPress site I maintained was compromised. The investigation found unauthori
 
 By that point, resetting a password and deleting a suspicious plugin would not have been enough. I needed a reason to trust the code and database again.
 
-I chose to rebuild from a reviewed pre-incident baseline, test a separate recovery candidate, and replace the affected installation through a controlled cutover. The recovery also uncovered ordinary application problems: missing plugin activation, broken images, and a theme widget displaying content it should not have displayed.
-
-Those repairs were part of getting the site back, too.
+I reviewed an earlier copy, built and tested a separate replacement, then switched the site over. Some of the plugins were right where I expected them to be. The contact form still didn’t display properly.
 
 *This account omits identifying details, incident dates, infrastructure information, and exploit mechanics. It describes the recovery decisions and checks recorded at the time, rather than claiming anything about the site's current security.*
 
@@ -100,15 +98,11 @@ That separation was deliberate. Legitimate updates change files too. A detector 
 
 The baseline itself must come from a reviewed state. Otherwise, monitoring can faithfully tell you that an already-compromised installation has not changed.
 
-## What I would carry into the next recovery
+## One check I’d add to the restore rehearsal
 
-The most useful decision was to stop treating the task as a search for a few bad files. Once changes were spread across code and accounts, a separate, reviewed recovery candidate was easier to reason about than repeated edits to the affected installation.
-
-The ordinary application checks mattered just as much to completing the work. Users need functioning pages and forms, not merely a server that responds.
-
-I would use the same approach again: contain the incident, preserve what is needed for investigation, rebuild from reviewed sources, test the behaviour people depend on, and record the limits of the evidence. Recovery is easier to review when every claim has a check behind it and every unverified item remains visible.
+The check that showed the contact form rendered again tells me nothing about what arrived in the inbox. In the next rehearsal I’d submit a test enquiry and ask the person who normally answers those messages to confirm it arrived.
 
 ## Further reading
 
-- [WordPress: FAQ — My site was hacked](https://wordpress.org/documentation/article/faq-my-site-was-hacked/)
+- [WordPress FAQ: My site was hacked](https://wordpress.org/documentation/article/faq-my-site-was-hacked/)
 - [WordPress: Hardening WordPress](https://developer.wordpress.org/advanced-administration/security/hardening/)
