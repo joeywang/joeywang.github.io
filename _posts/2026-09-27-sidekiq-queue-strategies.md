@@ -2,8 +2,8 @@
 layout: post
 title: "Sidekiq Queue Strategies: Match Urgency and Tolerance to the Job"
 date: 2026-09-27 19:00:00 +0000
-author: "Joey Wang"
-description: "A practical way to classify Sidekiq jobs by urgency, failure tolerance, duplication risk, and queue strategy."
+author: joeywang
+description: "I choose Sidekiq queues by how long users can wait, then check whether a retry could repeat a payment or a slow worker could overwrite a newer search result."
 tags: [ruby, rails, sidekiq, background-jobs, reliability]
 categories: [Engineering]
 ---
@@ -16,13 +16,9 @@ categories: [Engineering]
   </audio>
 </div>
 
-A Sidekiq queue called `default` is easy to start with. It is also an easy place to hide a growing set of contradictory requirements.
+If every Sidekiq thread is busy with a backfill, moving an access change from `default` to `critical` won’t get the user in any sooner unless a thread is free to pick it up. Even strict priority only helps when a worker asks for its next job.
 
-An email, a payment reconciliation, a search-index refresh, a nightly report, and a cache warm-up can all be valid background jobs. They do not have the same urgency. They do not have the same tolerance for delay. They do not have the same answer to the question: "What happens if this job is enqueued twice?"
-
-The queue name is not the strategy. It is only the first label.
-
-The useful design work is to classify each job before deciding where it runs:
+Before I split a queue, I want to know what can wait and what can go wrong if the job runs twice:
 
 ```text
 urgency       How quickly does it need to start?
@@ -135,7 +131,9 @@ class RebuildSearchDocumentJob
 end
 ```
 
-The important property here is not the number `8`. It is that `upsert` and the document payload make a retry safe. Retry counts should follow the failure mode and the business deadline, not a copied default.
+Writing the same payload twice with `upsert` can leave one document in the index. That’s useful, but this job reads the document again on each attempt. Suppose one worker reads the old title, another indexes the new title, then the first worker finishes. There’s still only one document. It has the wrong title.
+
+Before I let those jobs overlap, I’d check that the index rejects stale writes atomically. The example doesn’t show that guarantee. I’d choose the retry count from the failure mode and the deadline, not copy `8`.
 
 ## Uniqueness is not idempotency
 
@@ -203,7 +201,9 @@ class SyncCustomerJob
 end
 ```
 
-This can stop a thundering herd when several triggers request the same synchronization. It also means that a failed job may keep the lock while it retries, depending on the lock and retry behavior. That can be correct, but it can also delay a fresh request longer than the caller expects.
+This example needs a process listening on `important`. Neither process layout above includes it.
+
+What if the customer changes their address after the job has read it? With `:log`, the second request can be discarded while the first job sends the old address. I’d only drop that request if another sync will pick up the change. Check whether the lock survives retries in the version you use.
 
 ### Only concurrent execution is unsafe
 
@@ -244,7 +244,7 @@ Before adding a new worker, I would write a small record like this:
 | Start within | A few minutes |
 | Maximum useful delay | 30 minutes |
 | Duplicate meaning | Same desired state |
-| Concurrent execution safe? | Yes, if the index uses upsert |
+| Concurrent execution safe? | Only if an older write cannot replace a newer one |
 | Retry | Yes, with bounded backoff |
 | Queue | `normal` |
 | Uniqueness | `:until_executing` |
@@ -284,9 +284,7 @@ For a Rails application with mixed workloads, I would start conservatively:
 7. Monitor queue age by class before tuning weights.
 8. Revisit the classification when the workload or deadline changes.
 
-The goal is not to produce a complicated queue topology. It is to stop unrelated jobs from competing as if they had the same urgency and the same failure semantics.
-
-Sidekiq gives us useful mechanics: queues, weights, retries, capsules, and uniqueness locks. The application still has to decide what a job means, how late is too late, and whether a duplicate is an error, a no-op, or a separate event. Those decisions belong in the design of the job, not hidden in a YAML file.
+For the address change, I’d check which address reached the other system. An empty queue and a successful job are quite consistent with sending the old one.
 
 ## References
 
