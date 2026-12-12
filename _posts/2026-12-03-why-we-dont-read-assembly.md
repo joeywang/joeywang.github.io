@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Why We Don’t Read the Assembly: What AI Agents Can Borrow from Compilers"
-author: "Joey Wang"
+author: "joeywang"
 description: "A proposal for making AI-generated code and summaries easier to trust: agree on what must survive, verify the result independently, and keep permission separate."
 tags: [ai, agents, compilers, verification]
 categories: [AI, Engineering]
@@ -18,7 +18,7 @@ date: 2026-12-03 10:00:00 +0000
 
 I don’t read the assembly every time I compile a program. So why do I want to look over a coding agent’s shoulder when I ask it to “keep the latest progress”?
 
-Here is the case that bothers me. The source produces two progress updates, `v1` and then `v2`, but the receiver sees `v2` first and `v1` second. “Keep the latest” could mean keep the most recently received update, or keep the newest source version. Both are implementable. They produce different results. No amount of precision in the generated code can settle which one the user meant.
+Suppose a learner finishes an activity. The completion update, `v2`, arrives first. Then `v1` turns up, saying the learner is still working on it. If “latest” means the last update we received, the report now says the activity is unfinished. If it means the newest version at the source, the activity stays complete.
 
 A compiler and an agent both turn something we wrote into something a machine can run, yet one feels like translation and the other like delegation. My working answer is that the compiler starts with a program whose meaning is defined by the language. The agent is often asked to work out what the request should mean and implement it in the same pass. What I’d borrow from compilers isn’t the idea that English can become a programming language. It’s the discipline of saying **what must survive a transformation**, then checking the result against that promise.
 
@@ -36,7 +36,7 @@ The line doesn’t fall neatly between formal language and natural language, tho
 
 What I’d try is the lightest contract that fits the risk. Suppose the product owner confirms that “latest” means newest at the source. The contract might then fit in a ticket comment:
 
-> **Must hold:** For the same learner and activity, an older source version must never replace a newer one. `v2 → v1` leaves `v2` in place; `v1 → v2` advances to `v2`. Changing the learner’s ID doesn’t change the rule.
+> **Must hold:** For the same learner and activity, an older source version must never replace a newer one. `v2 → v1` leaves `v2` in place; `v1 → v2` advances to `v2`. A second learner’s `v1` must still be accepted even if the first learner is already on `v2`.
 >
 > **Still open:** What should happen when an update has no version? Don’t silently pick a default.
 >
@@ -64,9 +64,9 @@ For a decision brief, then, I’d check in both directions. Start from a conclus
 
 One synthetic policy and one run per condition showed a weakness in my test. They did not show that the proposed workflow saves time. A better trial would hold the review budget and access to clarification constant, use several policies, and write open-ended questions with an answer key before generating the briefs. I’d measure wrong decisions, justified abstentions, and the time spent preparing and checking each brief. I’d also change one rule and see whether the workflow flags the affected conclusions while leaving the others alone. If the extra work doesn’t prevent enough consequential mistakes or make review easier, I wouldn’t make it the default.
 
-I’m not proposing that every prompt become a formal spec. I’m proposing that for a decision we don’t want an agent to guess, we give it the equivalent of a testable boundary. Where that boundary earns its keep is the part I haven’t worked out, and you may think I’ve drawn it in the wrong place. **Which decisions would you insist on making explicit? And what evidence would let you trust the result without reading every line?**
+For the progress report, I’d show the product owner the two messages in the order they arrived. When the learner opens the report, should the activity still be marked complete?
 
 ## Sources
 
-[1] https://compcert.org/motivations.html — CompCert: Context and motivations
-[2] https://github.com/AliveToolkit/alive2 — Alive2: Automatic verification of LLVM optimizations
+- [1] [CompCert: Context and motivations](https://compcert.org/motivations.html)
+- [2] [Alive2: Automatic verification of LLVM optimizations](https://github.com/AliveToolkit/alive2)
