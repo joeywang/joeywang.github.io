@@ -1,9 +1,9 @@
 ---
 layout: post
 title: "When a Green Deployment Still Serves a 500"
-description: "A REX production incident exposed the gap between a successful Kubernetes rollout and a working application, and what we changed to close it."
+description: "A missing Webpacker stylesheet left our Rails login page returning 500 after a successful Kubernetes rollout and changed how we verify releases and rollbacks."
 date: 2026-09-01 14:00:00 +0100
-author: "Joey Wang"
+author: joeywang
 tags: [rails, ci, deployment, reliability, webpacker, incident-response]
 categories: [Engineering]
 ---
@@ -12,17 +12,7 @@ categories: [Engineering]
   Your browser does not support the audio element.
 </audio>
 
-A production deployment can be green and still be broken.
-
-We recently deployed a new version of a Rails learning platform. The image built. The Kubernetes deployments rolled out. The pods became ready. The workers started.
-
-Then somebody opened the login page and got a 500.
-
-That is the kind of incident that makes a team question every green checkmark it has been relying on.
-
-## The symptom
-
-The first request to the application redirected to the login page as expected. The login page itself returned 500.
+After we deployed a new version of our Rails learning platform, the browser followed the usual redirect to the login page. The login page itself returned 500.
 
 The Rails error was an asset lookup failure. The page expected a CSS entry such as `mypage.css`, but the Webpacker manifest did not contain it.
 
@@ -48,7 +38,7 @@ Both statements were true. The pods were healthy enough to pass their readiness 
 
 A readiness probe answers a narrow question: should this pod receive traffic?
 
-It does not answer:
+Our probe didn’t answer these questions:
 
 - Can the login page render?
 - Did the compiled asset manifest contain the entries that the templates reference?
@@ -107,7 +97,7 @@ rollback image:        known-good-sha
 
 If the cluster is no longer running the expected bad version, the rollback should stop rather than overwrite an unrelated change.
 
-The rollback should then update the application, migration, scheduler, and worker deployments, wait for each rollout, and run the same application smoke checks used after deployment.
+Before switching images, I’d check that the previous release can run against the current schema. Changing the migration image won’t undo a migration. If the versions are compatible, update the affected application, migration, scheduler, and worker deployments, wait for each rollout, and repeat the application smoke checks.
 
 A rollback is not complete when `kubectl` accepts the command. It is complete when the service is serving the known-good image and the user-facing checks pass.
 
@@ -136,15 +126,13 @@ critical JavaScript asset
 
 A pod can be ready while an application is broken. The smoke gate checks the path a user actually takes.
 
-This is not a replacement for feature tests. It is a fast last line of defence between deployment and traffic.
+This check runs after rollout. It can tell us the release failed, but unless we hold traffic back, a user could still see the error first.
 
-### 3. Rollback uses an existing immutable image
+### 3. Rollback uses an existing image
 
 The rollback procedure now targets an existing image identified by its full commit SHA. It checks the current image before changing anything and waits for all selected deployments to become ready.
 
-It does not rebuild the old source during the incident.
-
-That distinction matters. Build pipelines optimise for repeatability. Emergency rollback optimises for time and a known result.
+That saves us a rebuild during the incident. A commit SHA identifies the source, though. If the registry allows a tag to move, I’d check the image digest against the one we verified before trusting that tag.
 
 ### 4. CI spends test time according to risk
 
@@ -195,19 +183,4 @@ When a deployment reports success, I want to see evidence from three layers:
 
 If one layer is missing, the release is only partially verified.
 
-I also want a rollback drill. A rollback procedure that has never been exercised is a paragraph in a document, not an operational capability. The team should know which image is known good, how to switch to it, how long the operation takes, and what evidence proves recovery.
-
-## The uncomfortable conclusion
-
-The incident was not caused by one exotic failure. It came from ordinary assumptions lining up in the wrong direction:
-
-- a package-manager migration left an older build tool assumption behind;
-- the build tolerated a failed asset compilation;
-- readiness checks did not exercise the login page;
-- rollback rebuilt instead of switching to an existing image.
-
-Each assumption was understandable in isolation. Together they produced a deployment that was green in the pipeline and broken for users.
-
-The fix is not to add more green badges. It is to make each badge answer a precise question, fail when that question has a bad answer, and keep a fast path back to a version that has already worked.
-
-That is the standard I want from production engineering: not the appearance of safety, but evidence that the system can start, serve a real request, and recover when the next change goes wrong.
+I still want a rollback drill. I’d start the clock when we decide to roll back and stop it when the known-good image serves the login page and the browser loads its stylesheet. Stopping at the redirect would miss the failure we actually had.

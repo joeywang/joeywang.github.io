@@ -3,7 +3,7 @@ layout: post
 title: "The One-Person Company Is a Coordination Problem"
 description: "I am exploring how a one-person company can use agents, observability, and market intelligence without turning automation into an ungoverned second company."
 date: 2026-08-30 12:00:00 +0000
-author: "Joey Wang"
+author: joeywang
 tags: [agents, one-person-company, hermes, software-engineering, product-management, market-intelligence]
 categories: [AI, Engineering]
 ---
@@ -12,17 +12,9 @@ categories: [AI, Engineering]
   Your browser does not support the audio element.
 </audio>
 
-I did not start with the idea of building an AI company. I started with a more ordinary problem: too many small operational loops were competing for the same limited attention.
+Say I’ve promised a customer an export. There’s a pull request waiting for review and a new error in Sentry. If that error affects the export, investigating it might be the quickest way to keep my promise. If it’s unrelated, I’ve got a priority decision to make.
 
-I have been thinking about a slightly unusual company structure.
-
-Not a startup with a large engineering team and an AI assistant on the side. A one-person company in which the founder can move between product, development, project management, customer conversations, and market research without losing the thread between them.
-
-The attraction is obvious. A capable language model can help write code, investigate an error, turn an idea into a product brief, summarize competitors, and prepare the next decision. It can fill some gaps that would traditionally require several specialists.
-
-But “AI can do many jobs” is not yet an operating model.
-
-The harder question is how to connect those jobs safely. If Sentry sees an error, can an agent investigate it? If a market signal suggests a new feature, how does that become a real product decision? If an agent changes code, who verifies it? If a cloud worker disappears, what state is lost?
+I can ask three agents to summarize the ticket, the pull request and the error. If I still have to open all three systems to work out whether they’re connected, I’ve added three summaries to my reading list.
 
 I am treating this as a design and learning project, not as a claim that one person can automatically replace an entire company. None of this is a finished product yet. It is a design hypothesis assembled from existing tools, small experiments, and a set of constraints I want to test.
 
@@ -119,8 +111,7 @@ Recommendation:
 - Split the export feature and defer the admin UI
 ```
 
-The point is not to produce an impressive narrative. It is to compress project
-state into a decision that I can inspect.
+I might take that advice if the customer needs a file once a month and I can send it to them. If they need to run the export themselves whenever a colleague asks for it, the admin UI may be the part I promised. I’d want the report to link to that conversation.
 
 ### 4. Market intelligence
 
@@ -307,15 +298,6 @@ This is the beginning of a series rather than a finished architecture. Possible 
 
 Each article should be based on an actual experiment, repository state, source-backed comparison, or failure. I would rather publish a small workflow that worked and explain its limits than publish a grand diagram that has never been exercised.
 
-## The real goal
-
-The goal is not to pretend that one person has become ten people.
-
-The goal is to reduce the cost of moving between important roles without losing judgment. A developer should be able to investigate a market signal. A founder should be able to understand an operational incident. A project manager should be able to see what is actually blocked. An agent should be able to do the repetitive preparation work while leaving accountability visible.
-
-That requires more than a strong model. It requires clear sources of truth, narrow permissions, durable state, independent verification, and a willingness to stop automation when the evidence is weak.
-
-For now, this is a plan. The next step is not to automate the whole company. It is to prove one bounded loop, measure it honestly, and let the next article follow from what actually happened.
 
 ## Further reading
 
@@ -326,4 +308,4 @@ For now, this is a plan. The next step is not to automate the whole company. It 
 - [Redmine](https://www.redmine.org/)
 - [Google Cloud Spot VMs](https://docs.cloud.google.com/compute/docs/instances/spot)
 - [Hermes, OpenClaw, NanoClaw, ZeroClaw, and IronClaw](https://joeywang.github.io/posts/hermes-openclaw-nanoclaw-zeroclaw-ironclaw/)
-- [Orchestrating Hermes with Local Gemma](https://joeywang.github.io/posts/orchestrating-hermes-local-gemma/)
+- [Orchestrating Hermes with Local Gemma](https://joeywang.github.io/posts/orchestrating-hermes-with-local-gemma/)
