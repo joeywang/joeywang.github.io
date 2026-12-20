@@ -15,9 +15,9 @@ categories: [AI, Engineering]
 
 *Listen to a short audio summary (about 2 minutes 17 seconds).*
 
-When a coding agent says a fix is ready, I want to know which commit the reviewer saw and whether the test would still catch the original bug. Nothing in ‘be more careful’ tells the agent or the reviewer how to answer either question.
+Suppose a coding agent writes a test that saves revision 8 of a learner’s progress, submits revision 7, then checks that the learner still sees revision 8. I’d keep that test.
 
-This is the checklist I want beside the ticket: what the agent can touch, what the reviewer needs to see, and when to stop.
+I’d also ask what happens if the worker handling revision 7 has already decided to save it when the other worker commits revision 8. The test can pass even if the learner loses their progress.
 
 This is the operational companion to my [software factory design](/posts/software-factory-evidence-first/) and [approval, recovery, and evidence contracts](/posts/agentic-sdlc-approval-recovery-evidence/). Those articles describe the design. Here I work through one task on one branch, with review tied to a specific commit. I haven't validated this as an unattended delivery system.
 
