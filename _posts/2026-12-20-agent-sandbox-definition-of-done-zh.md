@@ -1,12 +1,14 @@
 ---
 layout: post
-date: 2026-12-20
 title: "给 AI Agent 做沙盒之前，我先改了对「完成」的定义"
+date: 2026-12-20
 author: joeywang
 description: "四个测试全过，沙盒却还没启动过一个 Pod。从一道看过提示才答对的单词题说起，我想弄清楚：交接时写下的那句「通过」，会让下一个人跳过哪一步？"
 tags: [ai, agents, k3s, testing, software-engineering]
 categories: [AI, Engineering]
 ---
+
+[Read in English](/posts/agent-sandbox-definition-of-done/)
 
 今天我们给一个新项目写了四个测试，全部通过。到写这篇文章时，它还没在 Kubernetes 上启动过一个 Pod。
 
