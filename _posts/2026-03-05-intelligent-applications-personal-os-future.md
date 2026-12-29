@@ -269,4 +269,3 @@ This series started with trying to understand what an LLM actually is. It ends w
 ---
 
 *This concludes the **"Software Engineering in the LLM Era"** series. All 12 articles are available [here](/categories/ai/).*
-</content>

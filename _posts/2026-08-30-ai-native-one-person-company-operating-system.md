@@ -207,7 +207,7 @@ A Spot VM can provide inexpensive, interruptible capacity for jobs that can be r
 
 It is not a good place for the only copy of company state. Important state must live in durable storage, and a worker must be able to restart without guessing what happened before the interruption.
 
-The previous estimates I saw for monthly Spot VM cost should be treated as planning assumptions, not promises. Region, machine type, disks, network traffic, quotas, and interruption behavior all affect the real cost.
+Any monthly Spot VM cost estimate should be treated as a planning assumption, not a promise. Region, machine type, disks, network traffic, quotas, and interruption behavior all affect the real cost.
 
 My current default is therefore deliberately small: Hermes as the orchestrator,
 Sentry and GitHub as integration sources, an existing issue tracker for product
@@ -326,4 +326,4 @@ For now, this is a plan. The next step is not to automate the whole company. It 
 - [Redmine](https://www.redmine.org/)
 - [Google Cloud Spot VMs](https://docs.cloud.google.com/compute/docs/instances/spot)
 - [Hermes, OpenClaw, NanoClaw, ZeroClaw, and IronClaw](https://joeywang.github.io/posts/hermes-openclaw-nanoclaw-zeroclaw-ironclaw/)
-- [Orchestrating Hermes with Local Gemma](https://joeywang.github.io/posts/orchestrating-hermes-local-gemma/)
+- [Orchestrating Hermes with Local Gemma](https://joeywang.github.io/posts/orchestrating-hermes-with-local-gemma/)

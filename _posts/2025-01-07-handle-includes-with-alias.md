@@ -120,4 +120,3 @@ report.viewers
 ## The principle
 
 `references` for simple cases, kept off for large joined result sets. Arel's `arel_table` whenever the order touches an associated column, because it's the one option that doesn't break the moment Rails decides to alias a table. If ordering still fails after that, `to_sql` will show you exactly which alias to reference by hand.
-</content>

@@ -115,4 +115,3 @@ redis-cli --bigkeys | grep -E "summarized|payload"
 ## The mindset
 
 None of this is exotic. It's isolation (a cache spike never logs a user out), redundancy (anti-affinity survives a node upgrade), and graceful degradation (if Redis fails, the code knows to skip the cache instead of crashing). Put together, that's the difference between a fragile single point of failure and infrastructure that stays up while one piece of it is having a bad day.
-</content>

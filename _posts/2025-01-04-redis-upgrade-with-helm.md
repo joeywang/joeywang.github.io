@@ -172,4 +172,3 @@ kubectl exec -it redis-production-master-0 -- redis-cli -a $REDIS_PASSWORD info 
 ## The principle
 
 The `--debug --dry-run` output is the part most teams skip, and it's the part that catches scheduling changes a version bump introduces silently. Combined with node selectors for the migration and a version-tagged rollback plan, the upgrade becomes routine instead of a 3 AM page.
-</content>

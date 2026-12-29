@@ -102,4 +102,3 @@ echo "Note: enable Data Access logs in IAM settings for full auditability."
 ## The point
 
 A hashed path is security theater. It works only as long as nobody ever sees the URL, and URLs leak constantly: browser history, chat logs, referrer headers, screenshots. Identity-aware access doesn't have that failure mode, because the check happens on every request against who is actually asking, not against whether the string in the address bar looks random enough. That's the whole difference between hiding a file and controlling access to it.
-</content>

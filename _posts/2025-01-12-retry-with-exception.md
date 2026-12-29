@@ -104,4 +104,3 @@ Raising an exception builds a stack trace every time, which adds CPU cost and GC
 ## When to use which
 
 Exceptions fit unexpected failures, network timeouts, database errors, the kind of failure that should genuinely interrupt control flow. Conditional checks fit expected failures, rate limits, status codes you already anticipate. Most systems end up using both: exceptions for the genuinely exceptional, checks for the routine, and backoff wrapped around either one once retries start hitting a service under load.
-</content>

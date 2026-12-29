@@ -118,4 +118,3 @@ end
 ## The pattern
 
 All three mistakes share a cause: any method that builds a new ActiveRecord scope on an association, `.order`, `.where`, `.pluck`, discards the preloaded data and queries again. `includes` only helps for operations performed on the loaded array itself. Check query logs (or the `bullet` gem) after adding `includes`, not just before, because the eager load can be silently thrown away three lines later.
-</content>

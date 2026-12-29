@@ -80,4 +80,3 @@ rm *-page2.pdf
 - **Permissions errors**: work in a directory you own rather than fighting for elevated privileges.
 
 Either toolchain turns a tedious manual task into a few minutes of scripting, and the same loop works for any page or page range, not just page 2.
-</content>

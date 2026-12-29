@@ -952,8 +952,6 @@ Move to Level 5+ when:
 
 Signals cost under a millisecond to handle and leave no ongoing overhead, and unlike rbspy they show every thread's state, including ones blocked on I/O or a lock, which is exactly what you need for deadlocks and hangs. Escalate once you need custom diagnostics, variable inspection, or live debugging.
 
-*(Continuing in next message due to length...)*
-
 ## Level 4: Application-Level Handlers
 
 ### What are Puma Signal Handlers?

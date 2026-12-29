@@ -7,91 +7,80 @@ disable-model-invocation: true
 
 # New Blog Post Creator
 
-Creates a new blog post in `_posts/` with proper frontmatter, structure, and naming convention.
+Creates a new post skeleton in `_posts/`. The rules for voice and frontmatter are in
+`.claude/blog-style-contract.md`; the rules for evidence are in
+`.claude/blog-review/checklist.md`. Read both before filling anything in.
 
 ## Workflow
 
-1. **Get post details from user:**
-   - Post title (required)
-   - Brief description for SEO (1-2 sentences)
-   - Tags (suggest common ones if not provided)
+1. **Get post details from the user:**
+   - Title (required): specific, topic keyword first, 65 characters or fewer. No
+     "Mastering", "Comprehensive Guide", "Ultimate", "Deep Dive".
+   - Description: one complete sentence, 140 to 160 characters, with the primary keyword
+     and the concrete payoff.
+   - Tags: 3 to 6, lowercase-kebab, from the canonical list in the contract.
+   - Categories: one or two of Engineering, DevOps, Rails, Database, AI, Security, Notes.
 
-2. **Generate filename:**
-   - Format: `YYYY-MM-DD-{slug}.md`
-   - Use today's date
-   - Convert title to lowercase slug (spaces → hyphens, remove special chars)
+2. **Check for an existing post on the topic** (`grep -ril "<keyword>" _posts`). If one
+   exists, tell the user; extending or linking it is usually better than a second post.
 
-3. **Create post with template:**
+3. **Generate the filename:** `_posts/YYYY-MM-DD-{slug}.md` with today's date. The slug is
+   the URL and can never be renamed after publishing, so check it for typos and keep it
+   short. No second date in the slug.
+
+4. **Create the post with this template:**
 
 ```markdown
 ---
 title: "{TITLE}"
-date: {TODAY's date in YYYY-MM-DD format}
+date: {YYYY-MM-DD}
 author: "Joey Wang"
 description: "{DESCRIPTION}"
+categories: [{CATEGORIES}]
 tags: [{TAGS}]
 ---
 
-# {TITLE}
+{Open on the concrete problem and what it cost. No H1: the theme renders the title.}
 
-{Brief introduction paragraph - leave placeholder for user to fill}
+## {What happened / what I was trying to do}
 
-## 🎯 Overview
+{The actual error text, command, config, or output. Versions of everything involved.}
 
-{Content section - leave placeholder}
+## {What I tried, including the wrong first guess}
 
-## 💡 Key Points
+## {What fixed it, and how to verify}
 
-- Point 1
-- Point 2
-- Point 3
+## {When not to do this / the trade-off}
 
-## 🔧 Implementation
-
-{Technical details section - leave placeholder}
-
-## 📊 Best Practices
-
-{Recommendations section - leave placeholder}
-
-## ✨ Conclusion
-
-{Summary section - leave placeholder}
+{Close with the judgment or lesson in a couple of sentences. No "Conclusion" or
+"Key Takeaways" section that restates the headings.}
 ```
 
-4. **Common tags to suggest:**
-   - Ruby on Rails
-   - Performance
-   - Database
-   - Backend Engineering
-   - DevOps
-   - Docker
-   - Kubernetes
-   - Testing
-   - Security
-   - JavaScript
-   - React
-   - PostgreSQL
-   - Redis
+   The headings above are prompts, not fixed titles. Write descriptive H2/H3 headings for
+   the actual content. No emojis in headings or bullets. No em dashes.
 
-5. **After creation:**
-   - Show the file path
-   - Remind user to run: `bundle exec jekyll serve` to preview
-   - Open the file for editing
+5. **Never fill placeholders with invented material.** Anecdotes, numbers, sample output
+   and benchmark figures come from the user or from something that was run. If the user has
+   not supplied them, leave the placeholder and ask.
+
+6. **After creation:**
+   - Show the file path.
+   - Remind the user to preview with `bundle exec jekyll serve`.
+   - Remind them to run `python3 .claude/blog-review/audit.py _posts 12` before publishing.
 
 ## Example
 
-User: `/new-blog-post "Optimizing Rails Database Queries"`
+User: `/new-blog-post "Rails N+1 queries that includes does not fix"`
 
-Creates: `_posts/2026-03-26-optimizing-rails-database-queries.md`
+Creates: `_posts/2026-03-26-rails-n-plus-one-includes-does-not-fix.md`
 
-With frontmatter:
 ```yaml
 ---
-title: "Optimizing Rails Database Queries"
+title: "Rails N+1 queries that includes does not fix"
 date: 2026-03-26
 author: "Joey Wang"
-description: "Learn techniques to optimize database queries in Rails applications for better performance"
-tags: [Ruby on Rails, Performance, Database, PostgreSQL]
+description: "Three N+1 patterns in Rails that survive includes, shown in real query logs, with the preload or query change that removes each one."
+categories: [Rails]
+tags: [rails, performance, database, postgresql]
 ---
 ```

@@ -154,4 +154,3 @@ def create_user(user):
 ## The pattern behind all five
 
 Every one of these smells is a function quietly doing more than one job and using its parameter list to hide it, a flag, a null check, a duplicate field, a type check, or just too many arguments to track. The fix is almost always the same: split by responsibility, or group related data into a single object. Neither is a big refactor, but both make the function's actual contract visible at the call site instead of buried in its body.
-</content>

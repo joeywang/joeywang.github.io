@@ -154,4 +154,3 @@ describe('Order Checkout Flow', () => {
 ## The principle
 
 None of this requires a framework beyond the pyramid and the layer table above: cover the real usage paths first, put each assertion at the layer where the logic actually lives, and use factories and parameterized tests to keep the suite from rotting into copy-paste. Everything past that, coverage dashboards, tagging slow tests for selective CI runs, is worth doing once the fundamentals hold, not before.
-</content>
