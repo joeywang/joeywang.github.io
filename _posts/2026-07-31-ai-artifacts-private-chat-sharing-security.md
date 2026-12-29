@@ -195,7 +195,7 @@ None of this replaces authentication for sensitive work. But it reduces the chan
 
 ## Why this matters more for coding agents
 
-The user asked me to write about this partly because of the leakage around Claude and Claude Code-style workflows. The coding-agent angle is important.
+Coding-agent workflows, Claude Code among them, raise the stakes here.
 
 A coding agent transcript can contain far more than source code:
 

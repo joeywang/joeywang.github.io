@@ -44,4 +44,3 @@ The `/compact` command, or manual session layering, flushes the parts of the con
 ## What this adds up to
 
 Combine a skeleton index for orientation, symbol-level retrieval for locating code, output compaction for logs, and a muzzled response style, and the difference isn't just cost. It's model quality. Every log line, politeness token, and redundant import you feed the model competes with the actual problem for its attention. A lean context is a sharper context, not just a cheaper one.
-</content>

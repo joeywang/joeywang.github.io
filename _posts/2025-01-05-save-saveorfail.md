@@ -124,4 +124,3 @@ Rails' naming is the clearer design here. The `!` convention marks "this method 
 | Rolls back cleanly in a transaction | Not automatically | Yes |
 
 Use `save()` when you want to handle failure manually, logging instead of raising. Use `saveOrFail()` when a failed write must not pass silently, particularly inside transactions where a swallowed `false` would leave a half-committed operation looking like it succeeded.
-</content>

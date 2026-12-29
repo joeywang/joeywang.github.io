@@ -14,7 +14,7 @@ This skill orchestrates the entire blog post creation process. You provide creat
 ```
 1. Capture Your Input (topic, experiences, opinions)
    ↓
-2. Generate Humanized Blog Post
+2. Draft the Post (from supplied material only)
    ↓
 3. Auto-Review for Quality
    ↓
@@ -65,213 +65,100 @@ Let's write a blog post! I need your creative input:
 
 ---
 
-## Phase 2: Generate Humanized Blog Post
+## Phase 2: Draft the Post
 
-Using the user's input, create a blog post following this structure:
+The voice and frontmatter rules are in `.claude/blog-style-contract.md`. The evidence rules
+are in `.claude/blog-review/checklist.md`. Read both first. They override anything in this
+file that seems to disagree.
 
-### File Creation
-- **Filename**: `_posts/{TODAY}-{slug}.md`
-- **Slug**: Lowercase, hyphenated version of title
+### The one hard rule
 
-### Humanized Template
+Write only from what the user supplied in Phase 1 or what was run during this session.
+Never invent an anecdote, a date, a dollar amount, hours spent, a metric, a benchmark
+table, or sample output to make the post feel lived. If a section needs material the user
+did not give, ask for it or leave the section out. A shorter true post beats a longer
+plausible one.
+
+If the user has not built or run the thing yet, say so in the post and frame it as a plan,
+or suggest running it first.
+
+### File creation
+- **Filename**: `_posts/{TODAY}-{slug}.md`. The slug is the URL and cannot be renamed
+  later: short, no typos, no second date.
+- Before writing, search `_posts/` for an existing post on the topic. Link it, or propose
+  extending it instead.
+
+### Template
 
 ```markdown
 ---
-layout: post
-title: "{USER_TITLE}"
+title: "{Specific, keyword first, 65 chars or fewer}"
 date: {TODAY}
 author: "Joey Wang"
-tags: [{SUGGESTED_TAGS}]
-categories: [{SUGGESTED_CATEGORIES}]
-description: "{1-2 SENTENCE DESCRIPTION FROM USER INPUT}"
+description: "{One complete sentence, 140 to 160 chars, keyword plus concrete payoff}"
+categories: [{1-2 of: Engineering, DevOps, Rails, Database, AI, Security, Notes}]
+tags: [{3-6 lowercase-kebab tags from the contract's list}]
 ---
 
-# {TITLE}
+{Open on the concrete problem and what it cost. No H1 in the body.}
 
-{OPENING HOOK - Use their "take" or failure story}
+## {What happened}
 
-{Personal context - Why did you explore this? What problem were you solving?}
+{The actual error text, value, command or config from the user. Versions.}
 
-## Why I Even Tried This
+## {What I tried first, and why it was wrong}
 
-{Expand on their motivation - make it relatable}
+## {What fixed it}
 
-## The Approach Everyone Recommends (And Why I Didn't Use It)
+{Code that was run. Output that was pasted. How to verify it worked.}
 
-{If they have an opinion that goes against common advice, lead with that}
+## {The trade-off, and when not to do this}
 
-## What I Actually Did
-
-{Their actual solution/approach, broken into logical sections with emojis}
-
-### {Step 1 Title} 🚀
-
-{Their experience with this step}
-
-{Code example if applicable}
-
-{What could go wrong - from their gotchas}
-
-### {Step 2 Title} 🔧
-
-{Continue the narrative...}
-
-## The Part That Didn't Go Smoothly
-
-{Their failure story - be specific about costs, time, mistakes}
-
-**What I tried first:**
-{The wrong approach}
-
-**Why it failed:**
-{The problem}
-
-**What actually worked:**
-{The solution}
-
-{If they mentioned specific costs:}
-**Cost of learning the hard way:** ${AMOUNT} and {TIME} hours
-
-## What I Wish I'd Known on Day One
-
-{Their gotchas and lessons learned as bullets}
-
-- {Gotcha 1 with explanation}
-- {Gotcha 2 with explanation}
-- {Gotcha 3 with explanation}
-
-## The Honest Breakdown
-
-{If they provided metrics/numbers, create a reality-check section}
-
-**Time investment:**
-- First attempt: {X hours}
-- After learning: {Y minutes}
-
-**Cost:**
-- During experiments: ${X}
-- Production setup: ${Y}/month
-
-**Worth it?** {Honest assessment based on their take}
-
-## What Actually Matters
-
-{Conversational conclusion - circle back to their opinion}
-
-{Realistic expectations - not sales pitch, not doom-and-gloom}
-
-{Final thought - what would they tell a colleague?}
-
-## References
-
-{Any docs, tools, or resources they used}
+{Close with the judgment in a couple of sentences.}
 ```
 
-### Writing Style Guidelines
+The headings are prompts. Write descriptive H2/H3 headings for the real content and drop
+any section the user gave no material for.
 
-**Apply these humanization rules:**
+### Style
 
-1. **Opening Hook**
-   - Use their failure story or contrarian opinion
-   - Make it specific: dates, dollar amounts, hours wasted
-   - Example: "Last Tuesday, I spent 6 hours debugging Kubernetes ingress rules before realizing..."
-
-2. **Section Headers**
-   - Conversational, not generic
-   - Use emojis (🚀, 🔧, 💡, ⚠️, 📊, ✨)
-   - Include their perspective
-   - Examples:
-     - "The Setup That Actually Worked"
-     - "Why I Skipped Docker Compose (And Regretted It)"
-     - "The $200 Mistake I Made So You Don't Have To"
-
-3. **Personal Voice**
-   - Use "I" liberally (I tried, I learned, I spent...)
-   - Use "you" to address reader directly
-   - Include asides in parentheses
-   - Use contractions (don't, won't, it's, you're)
-   - Add personality to code comments
-
-4. **Failure Stories**
-   - Be specific about what went wrong
-   - Include costs (time and money)
-   - Show the emotion (frustration, confusion)
-   - Always include what you learned
-   - Example structure:
-     ```
-     I thought X would work.
-
-     It didn't. Here's what happened: [specific failure]
-
-     Cost: $X and Y hours.
-
-     The actual fix: [solution]
-     ```
-
-5. **Technical Content**
-   - Keep code examples but add context
-   - Explain why not just what
-   - Comment code with personality
-   - Show before/after when relevant
-
-6. **Avoid**
-   - Robotic structure (Step 1, Step 2...)
-   - Corporate speak ("leverage", "utilize", "implement")
-   - Passive voice
-   - "This article will cover..." openings
-   - Perfect clinical descriptions
+- First person, plain declaratives, short sentences of varied length.
+- No emojis in headings or bullets. No em dashes. No H1 in the body.
+- No "Introduction", "Conclusion", "Key Takeaways" or "Best Practices" scaffolding.
+- Banned vocabulary is listed in the contract (delve, crucial, robust, seamless, leverage,
+  landscape, and so on).
+- Avoid the tics that the last rewrite spread across the site: a `## The principle`
+  closer, "actually" in headings ("What Actually Worked"), repeated "is not X. It is Y."
+  sentences, "boring" as praise, an aphorism at the end of every section.
+- State a limitation once, where it applies.
+- Explain private names (project code names, internal tools) on first use, and replace
+  internal identifiers from work codebases, hostnames and home-directory paths.
+- Name the standard alternative and say when not to use this approach.
 
 ---
 
-## Phase 3: Auto-Review for Quality
+## Phase 3: Review
 
-After generating the post, run through this checklist:
-
-### Frontmatter Check
-- [ ] Title present and compelling
-- [ ] Date matches today
-- [ ] Author is "Joey Wang"
-- [ ] Description is 1-2 sentences, specific
-- [ ] Tags are relevant (3-5 tags)
-- [ ] Categories logical
-
-### Humanization Check
-- [ ] Opens with hook (failure/opinion, not "In this post...")
-- [ ] At least 2 personal anecdotes/war stories
-- [ ] Specific numbers (costs, time, metrics)
-- [ ] Section headers have personality + emojis
-- [ ] Uses "I" and "you" naturally
-- [ ] Includes at least one failure story
-- [ ] Conversational conclusion (not summary)
-- [ ] Code comments have personality
-
-### Content Check
-- [ ] Technical accuracy
-- [ ] Code examples complete and runnable
-- [ ] No obvious typos
-- [ ] Links work (if external references)
-- [ ] Realistic expectations set
-- [ ] Honest about limitations
-
-### Red Flags
-- ⚠️ Opening says "In this post, I will..."
-- ⚠️ Section headers are generic (Setup, Configuration, Conclusion)
-- ⚠️ No personal experience shared
-- ⚠️ No failures or mistakes mentioned
-- ⚠️ Reads like documentation
-- ⚠️ Too perfect (no rough edges)
-
-**If any red flags found:** Revise before proceeding.
+1. Run `python3 .claude/blog-review/audit.py _posts 12` and fix what it reports for the
+   new post.
+2. Run the leftovers grep from section 0 of the checklist. It must return nothing.
+3. Check the draft against the checklist, in this order:
+   - Every command, flag and API call exists and was run, or is marked untested.
+   - Every number and anecdote traces to the user's input.
+   - The title and description promise no more than the body delivers.
+   - The claim fits in one sentence.
+   - One ending, not three.
+4. For an independent read, invoke the `content-reviewer` agent with the filename only.
+   Do not tell it what you think of the post.
 
 **Output to user:**
 ```
-✅ Post created: _posts/{DATE}-{SLUG}.md
+Post created: _posts/{DATE}-{SLUG}.md
 
-Quality Review:
-✅ Frontmatter complete
-✅ Humanized writing style
-✅ Personal stories included
-⚠️ Consider adding: [specific suggestions]
+Review:
+- Lint: {clean | items}
+- Unverified commands or claims: {list, or none}
+- Material I left out because it was not supplied: {list, or none}
 
 Ready for Phase 4 (social media posts)?
 ```
@@ -449,7 +336,7 @@ Let's write a blog post! I need your creative input:
 ```
 
 **System generates:**
-- Humanized blog post with their experiences woven in
+- Blog post built only from the experiences and numbers they supplied
 - Quality review catches any issues
 - Twitter post highlighting the "1000 errors" problem
 - LinkedIn post expanding on triage workflow
@@ -474,6 +361,6 @@ This workflow is successful when:
 ## Notes
 
 - This skill can invoke the content-reviewer agent for deeper review
-- The humanized template should be adapted based on article length/complexity
+- Adapt the template to the article; drop sections with no real material
 - Social posts should match the tone of the article
-- Always include their specific numbers and stories - that's what makes it authentic
+- Include the specific numbers and stories they supplied, and never add ones they did not

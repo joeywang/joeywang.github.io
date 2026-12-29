@@ -114,4 +114,3 @@ incus restart dev-box
 ## Which one to reach for
 
 Use Docker when you have a finished app you want to ship to the cloud. Use Incus when you're building that app: it gives you a stable, persistent, high-performance environment that handles system services and hardware directly, while keeping your host machine clean.
-</content>

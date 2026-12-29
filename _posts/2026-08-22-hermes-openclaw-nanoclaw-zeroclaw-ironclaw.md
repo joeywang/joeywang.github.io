@@ -28,7 +28,7 @@ It is:
 
 > Which layer of an agent system should each project own, and what should it never be trusted to do by itself?
 
-This article is my current analysis based on our discussion, the architecture of my own Hermes setup, and the official project documentation available on **22 August 2026**. These projects are moving quickly. Feature lists, APIs, repositories, and security models will change, so the links are more durable evidence than any snapshot in this article.
+This article is my current analysis, based on the architecture of my own Hermes setup and the official project documentation available on **22 August 2026**. These projects are moving quickly. Feature lists, APIs, repositories, and security models will change, so the links are more durable evidence than any snapshot in this article.
 
 ## The category is larger than “chatbot”
 

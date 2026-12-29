@@ -122,4 +122,3 @@ If you need a full audit trail instead of just the current state, log every chan
 ## The principle
 
 Uniqueness and throttling solve two real but different problems: don't run the same job twice, don't run too many jobs at once. Neither one guarantees that the last-applied update is the last-requested update. That guarantee comes from a version or timestamp check at the point of write, and it works the same way whether the queue underneath is Sidekiq or Laravel's queue driver. The tooling changes between frameworks; the concurrency problem does not.
-</content>

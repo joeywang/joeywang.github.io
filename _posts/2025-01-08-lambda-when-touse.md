@@ -46,4 +46,3 @@ Skip Lambda when the endpoint is latency-sensitive and hit constantly, cold star
 ## The decision
 
 Low-traffic, event-driven, or throwaway endpoints: Lambda. High-throughput or low-latency endpoints, or anything with persistent state and long runtimes: a container or dedicated instance. The architecture should follow the traffic pattern, not the trend.
-</content>

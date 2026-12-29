@@ -147,4 +147,3 @@ Idempotency-Key: 123e4567-e89b-12d3-a456-426614174000
 ## The principle
 
 Keep the replacement decision on the server, so the client only ever sees valid slots and never has to reconcile a flag. Version the response so a stale client cache gets forced to refresh rather than silently showing a slot that's already gone. Everything else, Redis, WebSockets, idempotency keys, is there to keep that guarantee fast and safe under concurrency, not to replace it.
-</content>
