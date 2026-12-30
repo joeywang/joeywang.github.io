@@ -37,7 +37,7 @@ gem "http_parser.rb", "~> 0.6.0", :platforms => [:jruby]
 
 gem "jekyll-theme-chirpy", "~> 7.6"
 
-gem "csv", "~> 3.3"
+gem "csv", "~> 3.4"
 
 gem "base64", "~> 0.3.0"
 
