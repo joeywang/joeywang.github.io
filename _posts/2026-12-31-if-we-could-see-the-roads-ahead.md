@@ -8,6 +8,14 @@ tags: [ai, future, family, reflection]
 categories: [AI, Notes]
 ---
 
+<div class="audio-summary">
+  <p><strong>Audio summary:</strong> about a minute, read by an AI voice.</p>
+  <audio controls preload="metadata">
+    <source src="/assets/audio/if-we-could-see-the-roads-ahead-summary.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+</div>
+
 [中文版](/posts/if-we-could-see-the-roads-ahead-zh/)
 
 *When Intelligence Is No Longer Scarce*, Part II. [Part I](/posts/rethinking-ai-2026-organising-intelligence/)

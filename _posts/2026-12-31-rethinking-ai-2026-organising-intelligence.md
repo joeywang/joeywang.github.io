@@ -8,6 +8,14 @@ tags: [ai, agents, llm, workflow, reflection]
 categories: [AI, Engineering]
 ---
 
+<div class="audio-summary">
+  <p><strong>Audio summary:</strong> about a minute, read by an AI voice.</p>
+  <audio controls preload="metadata">
+    <source src="/assets/audio/rethinking-ai-2026-organising-intelligence-summary.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+</div>
+
 [中文版](/posts/rethinking-ai-2026-organising-intelligence-zh/)
 
 *When Intelligence Is No Longer Scarce*, Part I. [Part II](/posts/if-we-could-see-the-roads-ahead/)
