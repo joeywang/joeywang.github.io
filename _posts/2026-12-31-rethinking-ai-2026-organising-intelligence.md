@@ -16,6 +16,8 @@ categories: [AI, Engineering]
   </audio>
 </div>
 
+{% include audio-drama/forty-minutes-en.html %}
+
 [中文版](/posts/rethinking-ai-2026-organising-intelligence-zh/)
 
 *When Intelligence Is No Longer Scarce*, Part I. [Part II](/posts/if-we-could-see-the-roads-ahead/)

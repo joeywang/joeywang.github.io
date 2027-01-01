@@ -16,6 +16,8 @@ categories: [AI, Notes]
   </audio>
 </div>
 
+{% include audio-drama/forty-minutes-en.html %}
+
 [中文版](/posts/if-we-could-see-the-roads-ahead-zh/)
 
 *When Intelligence Is No Longer Scarce*, Part II. [Part I](/posts/rethinking-ai-2026-organising-intelligence/)
