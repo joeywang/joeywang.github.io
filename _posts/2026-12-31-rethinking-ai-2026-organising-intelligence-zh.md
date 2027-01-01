@@ -16,6 +16,8 @@ categories: [AI, Engineering]
   </audio>
 </div>
 
+{% include audio-drama/forty-minutes-zh.html %}
+
 [Read in English](/posts/rethinking-ai-2026-organising-intelligence/)
 
 《当智能不再稀缺》上篇。[阅读下篇](/posts/if-we-could-see-the-roads-ahead-zh/)

@@ -16,6 +16,8 @@ categories: [AI, Notes]
   </audio>
 </div>
 
+{% include audio-drama/forty-minutes-zh.html %}
+
 [Read in English](/posts/if-we-could-see-the-roads-ahead/)
 
 《当智能不再稀缺》下篇。[阅读上篇](/posts/rethinking-ai-2026-organising-intelligence-zh/)
